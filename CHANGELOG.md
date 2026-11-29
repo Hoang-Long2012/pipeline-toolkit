@@ -8,6 +8,9 @@ Changes are categorized using labels such as `Added`, `Changed`, `Improved`, `Fi
 
 Documentation-only and metadata-only releases are explicitly identified.
 
+## 0.9.2
+- Documentation-only release: Added logo to README.
+
 ## 0.9.1
 - Added `forward()` utility for forwarding a value to a specific positional or keyword argument of a callable.
 

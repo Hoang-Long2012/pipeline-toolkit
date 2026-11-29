@@ -1,3 +1,5 @@
+![Pipeline Toolkit](https://raw.githubusercontent.com/Hoang-Long2012/pipeline-toolkit/main/docs/overrides/assets/images/logo.svg)
+
 # Pipeline Toolkit
 
 A small functional pipeline toolkit for Python.
