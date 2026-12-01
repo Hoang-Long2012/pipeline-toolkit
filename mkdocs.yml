@@ -138,7 +138,6 @@ exclude_docs: |
   overrides/*
   !overrides/assets/
   scripts/
-  _redirects
 
 extra:
   analytics:

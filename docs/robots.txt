@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://Hoang-Long2012.github.io/pipeline-toolkit/sitemap.xml
+Sitemap: https://pipeline-toolkit.pages.dev/sitemap.xml
