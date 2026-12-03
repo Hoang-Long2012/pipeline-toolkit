@@ -22,4 +22,4 @@ No runtime dependencies.
 
 Ready to build your first pipeline?
 
-[Start with the Getting Started guide](guides/getting-started.md).
+[:material-rocket-launch:Start with the Getting Started guide.](guides/getting-started.md)

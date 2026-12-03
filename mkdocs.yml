@@ -110,6 +110,9 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: false
   - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 watch:
   - docs
@@ -134,7 +137,8 @@ validation:
     omitted_files: ignore
 
 exclude_docs: |
-  api/meta.yml/
+  api/meta.yml
+  guides/meta.yml
   overrides/*
   !overrides/assets/
   scripts/
