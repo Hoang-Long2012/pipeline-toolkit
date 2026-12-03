@@ -45,7 +45,7 @@ jobs:
         run: uv python install
 
       - name: Install documentation dependencies
-        run: uv sync --group documentation
+        run: uv sync --no-default-groups --locked --group documentation
 
       - name: Build documentation
         run: uv run mkdocs build

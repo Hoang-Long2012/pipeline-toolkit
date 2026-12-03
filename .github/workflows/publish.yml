@@ -47,7 +47,7 @@ jobs:
           enable-cache: true
 
       - name: Install test dependencies
-        run: uv sync --group test
+        run: uv sync --no-default-groups --locked --group test
 
       - name: Run pytest
         run: uv run pytest
@@ -92,7 +92,7 @@ jobs:
         run: uvx validate-pyproject pyproject.toml
 
       - name: Install quality dependencies
-        run: uv sync --group quality
+        run: uv sync --no-default-groups --locked --group quality
 
       - name: Check tag matches package version
         run: |
@@ -122,7 +122,7 @@ jobs:
         run: uv run ty check .
 
       - name: Build distributions
-        run: uv build
+        run: uv build --no-create-gitignore
 
       - name: Test built wheel
         run: |
@@ -144,7 +144,10 @@ jobs:
         run: uv run twine check dist/*
 
       - name: Generate SHA-256 checksums
-        run: sha256sum dist/* > SHA256SUMS
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS
+          mv SHA256SUMS ..
 
       - name: Generate artifact attestation
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2

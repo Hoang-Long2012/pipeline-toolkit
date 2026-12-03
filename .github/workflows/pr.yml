@@ -205,7 +205,7 @@ jobs:
         run: uvx validate-pyproject pyproject.toml
 
       - name: Install dependencies with locked file
-        run: uv sync --group quality
+        run: uv sync --no-default-groups --locked --group quality
 
       - name: Run Ruff
         run: uv run ruff check
@@ -252,7 +252,7 @@ jobs:
           enable-cache: true
 
       - name: Install test dependencies
-        run: uv sync --group test
+        run: uv sync --no-default-groups --locked --group test
 
       - name: Run pytest
         run: uv run pytest --cov-report=xml
@@ -302,6 +302,7 @@ jobs:
         run: |
           uv venv --clear /tmp/test-env
           uv pip install --python /tmp/test-env/bin/python dist/*.whl
+          cd /tmp
           /tmp/test-env/bin/python -c "import pipeline"
           rm -rf /tmp/test-env
 
@@ -309,6 +310,7 @@ jobs:
         run: |
           uv venv --clear /tmp/test-env
           uv pip install --python /tmp/test-env/bin/python dist/*.tar.gz
+          cd /tmp
           /tmp/test-env/bin/python -c "import pipeline"
           rm -rf /tmp/test-env
 
@@ -342,7 +344,7 @@ jobs:
         run: uv python install
 
       - name: Install documentation dependencies
-        run: uv sync --group documentation
+        run: uv sync --no-default-groups --locked --group documentation
 
       - name: Build documentation
         run: uv run mkdocs build
