@@ -296,7 +296,7 @@ jobs:
         run: uv python install
 
       - name: Build distributions
-        run: uv build
+        run: uv build --no-create-gitignore
 
       - name: Test built wheel
         run: |
@@ -351,6 +351,11 @@ jobs:
         env:
           NO_MKDOCS_2_WARNING: "1"
 
+      - name: Verify documentation output
+        run: |
+          test -d site
+          test -s site/index.html
+
   ci:
     name: CI
     if: always()
@@ -375,6 +380,12 @@ jobs:
           BUILD: ${{ needs.build.result }}
           DOCS: ${{ needs.docs.result }}
           EVENT_NAME: ${{ github.event_name }}
+          RUN_ALL: ${{ needs.changes.outputs.run-all }}
+          HAS_CODEQL: ${{ needs.changes.outputs.has-codeql }}
+          CODE: ${{ needs.changes.outputs.code }}
+          CONFIG: ${{ needs.changes.outputs.config }}
+          DOCS_CHANGED: ${{ needs.changes.outputs.docs }}
+          WORKFLOW: ${{ needs.changes.outputs.workflow }}
         run: |
           failed=0
 
@@ -383,16 +394,35 @@ jobs:
             failed=1
           fi
 
-          for result in "$ANALYZE" "$QUALITY" "$TEST_MATRIX" "$BUILD" "$DOCS"; do
-            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
-              echo "A required job failed or was cancelled."
+          check_job() {
+            name="$1"
+            required="$2"
+            result="$3"
+
+            if [ "$required" = "true" ] && [ "$result" != "success" ]; then
+              echo "$name was required but finished with '$result'."
+              failed=1
+            elif [ "$required" != "true" ] && [ "$result" != "skipped" ]; then
+              echo "$name was not required by the changes but finished with '$result'."
               failed=1
             fi
-          done
+          }
 
-          if [ "$EVENT_NAME" = "pull_request" ] && [ "$DEPENDENCY_REVIEW" != "success" ]; then
-            echo "Dependency review did not succeed."
-            failed=1
+          check_job "Dependency review" "$([ "$EVENT_NAME" = "pull_request" ] && echo true || echo false)" "$DEPENDENCY_REVIEW"
+          check_job "CodeQL" "$HAS_CODEQL" "$ANALYZE"
+
+          run_quality=false
+          if [ "$RUN_ALL" = "true" ] || [ "$CODE" = "true" ] || [ "$CONFIG" = "true" ] || [ "$WORKFLOW" = "true" ]; then
+            run_quality=true
           fi
+          check_job "Code quality" "$run_quality" "$QUALITY"
+          check_job "Test matrix" "$run_quality" "$TEST_MATRIX"
+          check_job "Package build" "$run_quality" "$BUILD"
+
+          run_docs="$run_quality"
+          if [ "$DOCS_CHANGED" = "true" ]; then
+            run_docs=true
+          fi
+          check_job "Documentation build" "$run_docs" "$DOCS"
 
           exit "$failed"
