@@ -35,7 +35,8 @@
   <p>
     {{ config.extra.package_name }} {{ config.extra.version }} is now available!
     <a href="https://pypi.org/project/{{ config.extra.package_name }}/" target="_blank" rel="noopener">
-      Check it out
+    {% include ".icons/material/open-in-new.svg" %}
+      <strong>Check it out</strong>
     </a>
   </p>
 {% endblock %}
