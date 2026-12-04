@@ -153,6 +153,6 @@ extra:
       link: https://github.com/Hoang-Long2012/pipeline-toolkit
       name: Pipeline Toolkit on GitHub
 
-    - icon: material/package-variant
+    - icon: simple/pypi
       link: https://pypi.org/project/pipeline-toolkit/
       name: Pipeline Toolkit on PyPI
