@@ -97,7 +97,7 @@ class Stack:
 		Returns:
 			``True`` if the stack contains no items, otherwise ``False``.
 		"""
-		return len(self._stack) == 0
+		return not self._stack
 	def full(self):
 		"""Return whether the stack has reached its maximum capacity.
 
