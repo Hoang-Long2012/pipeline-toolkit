@@ -1,10 +1,8 @@
 site_name: Pipeline Toolkit
-site_description: A small functional pipeline toolkit for Python
-site_author: Hoàng Long
 site_url: https://pipeline-toolkit.pages.dev/
 repo_url: https://github.com/Hoang-Long2012/pipeline-toolkit
 repo_name: Hoang-Long2012/pipeline-toolkit
-copyright: "&copy; Copyright (C) 2026 Hoàng Long"
+copyright: "&copy; Copyright (C) {{ config.extra.copyright_year }} {{ config.site_author }}"
 use_directory_urls: false
 strict: true
 

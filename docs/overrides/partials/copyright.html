@@ -81,7 +81,7 @@
 <div class="md-copyright">
   {% if config.copyright %}
     <div class="md-copyright__highlight">
-      {{ config.copyright }}
+      {{ config.copyright | render_template }}
     </div>
   {% endif %}
   {% if config.extra.social %}

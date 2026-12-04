@@ -5,6 +5,7 @@ from inspect import getdoc
 from pathlib import Path
 from pkgutil import walk_packages
 
+from jinja2 import pass_context
 from justhtml import JustHTML
 from pygments.formatters import HtmlFormatter
 from pygments.token import Token
@@ -14,6 +15,17 @@ try:
 	import tomllib
 except ModuleNotFoundError:
 	import tomli as tomllib
+
+
+def on_env(env, config, files):
+	@pass_context
+	def render_template(context, source):
+		template = env.from_string(source)
+		return template.render(context.get_all())
+
+	env.filters["render_template"] = render_template
+	return env
+
 
 def generate_pygments_css(config):
 	path = Path(config["docs_dir"]) / "overrides/assets/stylesheets/pygments.css"
@@ -40,15 +52,15 @@ def generate_pygments_css(config):
 			file.write(
 				f'body[data-md-color-scheme="{scheme}"] '
 				f'.md-typeset :not(pre) > code {{\n'
-				f'    color: #{foreground};\n'
-				f'    background-color: {background};\n'
+				f'	  color: #{foreground};\n'
+				f'	  background-color: {background};\n'
 				f'}}\n'
 			)
 
 			file.write(
 				f'body[data-md-color-scheme="{scheme}"] '
 				f'.highlight pre {{\n'
-				f'    background-color: transparent;\n'
+				f'	  background-color: transparent;\n'
 				f'}}\n'
 			)
 
@@ -61,11 +73,14 @@ def on_config(config):
 	if not keywords:
 		keywords = None
 	now = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
+	config["site_description"] = data["project"]["description"]
+	config["site_author"] = data["project"]["authors"][0]["name"]
 	if keywords:
 		config["site_keywords"] = keywords
 	config["extra"]["package_name"] = data["project"]["name"]
 	config["extra"]["version"] = version("pipeline-toolkit")
 	config["extra"]["material_version"] = version("mkdocs-material")
+	config["extra"]["copyright_year"] = now.strftime("%Y")
 	config["extra"]["deployment_date"] = now.strftime("%Y-%m-%d")
 	config["extra"]["deployment_time"] = now.strftime("%H:%M")
 	api_section = {
