@@ -19,7 +19,7 @@
         <meta name="author" content="{{ config.site_author }}">
       {% endif %}
       {% if page.canonical_url %}
-        <link rel="canonical" href="{{ page.canonical_url }}">
+        <link rel="canonical" href="{{ page.canonical_url if page.abs_url != '/index.html' else config.site_url }}">
       {% endif %}
       {% if page.previous_page %}
         <link rel="prev" href="{{ page.previous_page.url | url }}">
