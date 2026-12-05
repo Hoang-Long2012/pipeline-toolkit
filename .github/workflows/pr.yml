@@ -354,6 +354,7 @@ jobs:
       - name: Verify documentation output
         run: |
           test -d site
+          test -d site/overrides/assets
           test -s site/index.html
 
   ci:
