@@ -45,7 +45,8 @@ theme:
     code: Roboto Mono
 
 plugins:
-  - meta
+  - meta:
+      meta_file: meta.yml
   - search
   - git-revision-date-localized:
       enable_creation_date: true
