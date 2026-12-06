@@ -1,0 +1,36 @@
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Ask a question about using Pipeline-Toolkit. Please check existing
+        discussions and include a small example when it helps explain the issue.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or context
+      description: Include relevant code, expected behavior, or error output.
+      render: python
+    validations:
+      required: false
+  - type: input
+    id: package-version
+    attributes:
+      label: Pipeline-Toolkit version
+      placeholder: e.g. 0.6.3
+    validations:
+      required: false
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: e.g. 3.12.0
+    validations:
+      required: false

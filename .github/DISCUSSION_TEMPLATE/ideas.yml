@@ -1,0 +1,29 @@
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Share an idea or start a discussion about Pipeline-Toolkit. For a
+        concrete, actionable feature request, use the issue template instead.
+  - type: textarea
+    id: topic
+    attributes:
+      label: What would you like to discuss?
+      description: Describe the idea, question, or design trade-off.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Use case or context
+      description: Explain what prompted the discussion and who it may help.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Approaches or alternatives
+      description: Share any approaches or trade-offs you have considered.
+    validations:
+      required: false
