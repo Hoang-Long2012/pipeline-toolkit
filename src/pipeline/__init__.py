@@ -2,8 +2,6 @@
 
 Build reusable, editable pipelines that execute ordinary Python callables asynchronously in worker threads.
 
-The main components are:
-
 ## Core components:
 - [`Pipeline`](api/Pipeline.md): Execute callable steps sequentially in a worker thread with support for stopping, skipping, waiting, and rerunning pipelines.
 - [`Group`](api/Group.md): Manage a collection of pipelines or sub-groups with support for collective execution, control, and container operations.

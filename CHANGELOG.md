@@ -8,6 +8,9 @@ Changes are categorized using labels such as `Added`, `Changed`, `Improved`, `Fi
 
 Documentation-only and metadata-only releases are explicitly identified.
 
+## 0.9.4
+- Documentation-only release: Updated the package docstring.
+
 ## 0.9.3
 - Documentation-only release: Updated the README.
 
