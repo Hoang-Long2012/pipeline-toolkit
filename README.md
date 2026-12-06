@@ -1,4 +1,4 @@
-![Pipeline Toolkit](https://raw.githubusercontent.com/Hoang-Long2012/pipeline-toolkit/main/docs/overrides/assets/images/logo.svg)
+[![Pipeline Toolkit](https://raw.githubusercontent.com/Hoang-Long2012/pipeline-toolkit/main/docs/overrides/assets/images/logo.svg)](https://pipeline-toolkit.pages.dev)
 
 # Pipeline Toolkit
 
