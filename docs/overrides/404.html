@@ -7,3 +7,7 @@
   <base href="/">
   {{ super() }}
 {% endblock %}
+
+{% block config %}
+  {{ super() | replace('"base": ".",', '"base": "/",') }}
+{% endblock %}
