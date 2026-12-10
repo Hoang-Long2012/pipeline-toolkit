@@ -2,3 +2,8 @@
   This file was automatically generated - do not edit
 -#}
 {% extends "main.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <base href="/">
+{% endblock %}
