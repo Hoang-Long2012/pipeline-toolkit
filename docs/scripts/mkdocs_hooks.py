@@ -196,10 +196,10 @@ def on_post_build(config):
 
 	content = error_page.read_text(encoding="utf-8")
 
-	for prefix in ("/assets/", "/overrides/assets/"):
+	for prefix in ("assets/", "overrides/assets/"):
 		content = content.replace(
 			f'="{prefix}',
-			f'="/{prefix.lstrip("/")}',
+			f'="/{prefix}',
 		)
 
 	error_page.write_text(content, encoding="utf-8")
