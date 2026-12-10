@@ -4,6 +4,7 @@ from importlib.metadata import version
 from inspect import getdoc
 from pathlib import Path
 from pkgutil import walk_packages
+import re
 
 from jinja2 import pass_context
 from justhtml import JustHTML
@@ -196,10 +197,11 @@ def on_post_build(config):
 
 	content = error_page.read_text(encoding="utf-8")
 
-	for prefix in ("assets/", "overrides/assets/"):
-		content = content.replace(
-			f'="{prefix}',
-			f'="/{prefix}',
+	for attribute in ("href", "src"):
+		content = re.sub(
+			rf'({attribute}=")([^"/#][^\"]*)"',
+			lambda match: f'{match.group(1)}/{match.group(2)}"',
+			content,
 		)
 
 	error_page.write_text(content, encoding="utf-8")
