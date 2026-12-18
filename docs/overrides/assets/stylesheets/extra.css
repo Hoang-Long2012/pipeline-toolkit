@@ -173,7 +173,46 @@
 	border-bottom: 2px solid var(--md-accent-fg-color);
 }
 
+/* Homepage tagline and description */
+.md-typeset .doc-module > #pipeline + .doc-contents.first > p:first-child {
+	margin: 1.5rem 0 0;
+	padding: 1rem 1.25rem 0.35rem;
+	font-size: 1.2rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
+	color: var(--md-default-fg-color);
+	background: var(--md-code-bg-color);
+	border: 1px solid var(--md-default-fg-color--lightest);
+	border-bottom: 0;
+	border-left: 4px solid var(--md-accent-fg-color);
+	border-top-right-radius: 0.25rem;
+}
+
+.md-typeset .doc-module > #pipeline + .doc-contents.first > p:first-child + p {
+	margin: 0 0 1.75rem;
+	padding: 0 1.25rem 1rem;
+	font-size: 0.92rem;
+	line-height: 1.65;
+	color: var(--md-default-fg-color);
+	background: var(--md-code-bg-color);
+	border: 1px solid var(--md-default-fg-color--lightest);
+	border-top: 0;
+	border-left: 4px solid var(--md-accent-fg-color);
+	border-bottom-right-radius: 0.25rem;
+}
+
 @media screen and (max-width: 45em) {
+	.md-typeset .doc-module > #pipeline + .doc-contents.first > p:first-child {
+		padding: 0.85rem 1rem 0.3rem;
+		font-size: 1.05rem;
+	}
+
+	.md-typeset .doc-module > #pipeline + .doc-contents.first > p:first-child + p {
+		padding: 0 1rem 0.85rem;
+		font-size: 0.88rem;
+	}
+
 	.md-search__inner {
 		width: 9.5rem;
 	}
