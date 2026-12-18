@@ -339,6 +339,14 @@ jobs:
       - name: Check distributions with Twine
         run: uvx twine check dist/*
 
+      - name: Upload distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
   docs:
     name: Build documentation
     needs: changes
@@ -378,6 +386,14 @@ jobs:
           test -d site
           test -d site/overrides/assets
           test -s site/index.html
+
+      - name: Upload documentation artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: documentation
+          path: site/
+          if-no-files-found: error
+          retention-days: 7
 
   ci:
     name: CI
