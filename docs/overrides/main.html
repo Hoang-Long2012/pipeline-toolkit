@@ -34,9 +34,13 @@
 {% block announce %}
   <p>
     {{ config.extra.package_name }} {{ config.extra.version }} is now available!
+    Read the <a href="{{ config.repo_url }}/releases/tag/v{{ config.extra.version }}" target="_blank" rel="noopener">
+      {% include ".icons/material/text-box-outline.svg" %}
+      <span>release notes</span>
+    </a> or get it on
     <a href="https://pypi.org/project/{{ config.extra.package_name }}/" target="_blank" rel="noopener">
-    {% include ".icons/material/open-in-new.svg" %}
-      <span>Check it out</span>
-    </a>
+      {% include ".icons/material/open-in-new.svg" %}
+      <span>PyPI</span>
+    </a>.
   </p>
 {% endblock %}
