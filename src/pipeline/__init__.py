@@ -4,7 +4,7 @@ Build reusable, editable pipelines that execute ordinary Python callables asynch
 
 ## Core components
 
-<div class="grid cards" markdown>
+<div class="grid cards core-components" markdown>
 
 -   [`Pipeline`](api/Pipeline.md)
 

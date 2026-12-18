@@ -180,6 +180,10 @@
 	gap: 0.8rem;
 }
 
+.md-content__inner .doc-module .grid.cards.core-components {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .md-content__inner .doc-module .grid.cards > ul {
 	display: contents;
 }
@@ -204,6 +208,12 @@
 
 .md-content__inner .doc-module .grid.cards > ul > li > :last-child {
 	margin-bottom: 0;
+}
+
+@media screen and (max-width: 45em) {
+	.md-content__inner .doc-module .grid.cards.core-components {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 /* Homepage tagline and description */
