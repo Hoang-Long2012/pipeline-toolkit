@@ -2,23 +2,73 @@
 
 Build reusable, editable pipelines that execute ordinary Python callables asynchronously in worker threads.
 
-## Core components:
-- [`Pipeline`](api/Pipeline.md): Execute callable steps sequentially in a worker thread with support for stopping, skipping, waiting, and rerunning pipelines.
-- [`Group`](api/Group.md): Manage a collection of pipelines or sub-groups with support for collective execution, control, and container operations.
-- [`Checkpoint`](api/Checkpoint.md): Store values and provide a synchronization point for coordinating pipeline execution.
-- [`Stack`](api/Stack.md): A simple LIFO container with optional maximum capacity, useful for storing pipeline results and errors.
+## Core components
 
-## Functional utilities:
-- [`chain`](api/chain.md): Apply multiple callables or pipeline step tuples sequentially, passing each result to the next step and returning the final result.
-- [`compose`](api/compose.md): Create a callable that applies multiple callables sequentially to a value.
-- [`context_executor`](api/context_executor.md): Execute a context manager with a value and return its result.
-- [`flow`](api/flow.md): Execute callables sequentially, yielding each intermediate result.
-- [`forward`](api/forward.md): Forward a value to a specific positional or keyword argument of a callable.
-- [`mut`](api/mut.md): Apply a function directly to an object for side effects and return the same object.
-- [`tap`](api/tap.md): Apply a side effect to a deep copy of a value while returning the original value unchanged.
-- [`pipe`](api/pipe.md): Wrap a callable as a factory for creating [`step`](api/step.md) objects with preconfigured arguments.
-- [`repeat`](api/repeat.md): Yield a callable step repeated a specified number of times.
-- [`step`](api/step.md): Represent a callable with preconfigured arguments and provide convenient execution and composition operations.
+<div class="grid cards" markdown>
+
+-   [`Pipeline`](api/Pipeline.md)
+
+    Execute callable steps sequentially in a worker thread with support for stopping, skipping, waiting, and rerunning pipelines.
+
+-   [`Group`](api/Group.md)
+
+    Manage a collection of pipelines or sub-groups with support for collective execution, control, and container operations.
+
+-   [`Checkpoint`](api/Checkpoint.md)
+
+    Store values and provide a synchronization point for coordinating pipeline execution.
+
+-   [`Stack`](api/Stack.md)
+
+    A simple LIFO container with optional maximum capacity, useful for storing pipeline results and errors.
+
+</div>
+
+## Functional utilities
+
+<div class="grid cards" markdown>
+
+-   [`chain`](api/chain.md)
+
+    Apply multiple callables or pipeline step tuples sequentially, passing each result to the next step and returning the final result.
+
+-   [`compose`](api/compose.md)
+
+    Create a callable that applies multiple callables sequentially to a value.
+
+-   [`context_executor`](api/context_executor.md)
+
+    Execute a context manager with a value and return its result.
+
+-   [`flow`](api/flow.md)
+
+    Execute callables sequentially, yielding each intermediate result.
+
+-   [`forward`](api/forward.md)
+
+    Forward a value to a specific positional or keyword argument of a callable.
+
+-   [`mut`](api/mut.md)
+
+    Apply a function directly to an object for side effects and return the same object.
+
+-   [`tap`](api/tap.md)
+
+    Apply a side effect to a deep copy of a value while returning the original value unchanged.
+
+-   [`pipe`](api/pipe.md)
+
+    Wrap a callable as a factory for creating [`step`](api/step.md) objects with preconfigured arguments.
+
+-   [`repeat`](api/repeat.md)
+
+    Yield a callable step repeated a specified number of times.
+
+-   [`step`](api/step.md)
+
+    Represent a callable with preconfigured arguments and provide convenient execution and composition operations.
+
+</div>
 
 ## Example:
 

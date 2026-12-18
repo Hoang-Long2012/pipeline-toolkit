@@ -173,6 +173,39 @@
 	border-bottom: 2px solid var(--md-accent-fg-color);
 }
 
+/* Homepage API reference card grids */
+.md-content__inner .doc-module .grid.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 0.8rem;
+}
+
+.md-content__inner .doc-module .grid.cards > ul {
+	display: contents;
+}
+
+.md-content__inner .doc-module .grid.cards > ul > li {
+	min-width: 0;
+	border: 1px solid var(--md-default-fg-color--lightest);
+	border-radius: 0.35rem;
+	box-shadow: var(--md-shadow-z1);
+	transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+}
+
+.md-content__inner .doc-module .grid.cards > ul > li:hover {
+	border-color: var(--md-accent-fg-color);
+	box-shadow: var(--md-shadow-z2);
+	transform: translateY(-2px);
+}
+
+.md-content__inner .doc-module .grid.cards > ul > li > hr {
+	border-color: var(--md-default-fg-color--lightest);
+}
+
+.md-content__inner .doc-module .grid.cards > ul > li > :last-child {
+	margin-bottom: 0;
+}
+
 /* Homepage tagline and description */
 .md-typeset .doc-module > #pipeline + .doc-contents.first > p:first-child {
 	margin: 1.5rem 0 0;

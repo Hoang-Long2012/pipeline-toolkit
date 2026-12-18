@@ -103,6 +103,8 @@ extra_javascript:
   - overrides/assets/javascripts/search-suggest.js
 
 markdown_extensions:
+  - attr_list
+  - md_in_html
   - nl2br
   - pymdownx.superfences:
       preserve_tabs: true
