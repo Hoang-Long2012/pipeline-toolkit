@@ -645,7 +645,7 @@ class Pipeline:
 		"""Run the pipeline synchronously.
 
 		All arguments are passed directly to ``run()``.
-		The method waits for execution to finish and reraises the most recent caught exception, if any.
+		The method waits for execution to finish and reraises the most recent caught exception if execution stopped on an error.
 
 		Returns:
 			The final result of the pipeline.
@@ -654,7 +654,7 @@ class Pipeline:
 			TypeError: If any argument passed to ``run()`` is invalid.
 			ValueError: If any argument passed to ``run()`` has an invalid value.
 			RuntimeError: If the pipeline is already running.
-			Exception: The most recent exception raised by a pipeline step.
+			Exception: The most recent exception raised by a pipeline step when execution stopped on an error.
 		"""
 		self.run(*args, **kwargs).wait()
 		if self.step and self.errors:

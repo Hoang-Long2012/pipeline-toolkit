@@ -41,7 +41,9 @@ Pipeline indexes are one-based: `pipeline[1]` is the first step. The `steps` pro
 
 ## Reuse and Derive Pipelines
 
-A pipeline can run again with a new initial value. Each call to `run()` clears the previous run's `results`, `calls`, and `errors`.
+A pipeline can run again with a new initial value after its current run has finished. Each call to `run()` clears the previous run's `results`, `calls`, and `errors`. Calling `run()` while the pipeline is still running raises `RuntimeError`; use `rerun()` to stop the current execution and start another one.
+
+If `run()` is called without an initial value, it uses `pipeline.default`. Passing `None` explicitly makes `None` the initial value, even when the pipeline has a different configured default.
 
 Use `pipeline + steps` to create a new pipeline with additional steps without changing the original:
 
