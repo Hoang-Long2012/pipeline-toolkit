@@ -173,6 +173,14 @@
 	border-bottom: 3px solid var(--md-accent-fg-color);
 }
 
+body[data-md-color-scheme="default"] .md-content__inner > h1:first-child {
+	color: #111827;
+}
+
+body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
+	color: #ffffff;
+}
+
 /* Homepage API reference card grids */
 .md-content__inner .doc-module .grid.cards {
 	display: grid;
