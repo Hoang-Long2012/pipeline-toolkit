@@ -9,14 +9,17 @@ class Checkpoint:
 		self._value = None
 		self._active = False
 	def __call__(self, value):
-		"""Publish a value and pause until ``next()`` is called."""
+		"""Publish a value and pause until ``next()`` is called.
+
+		Returns the most recently published value after the checkpoint is released. Set ``value`` while paused to change the value returned to the pipeline.
+		"""
 		with self._condition:
 			self._value = value
 			self._active = True
 			self._condition.notify_all()
 			while self._active:
 				self._condition.wait()
-		return value
+		return self._value
 	def next(self):
 		"""Release the active checkpoint."""
 		with self._condition:
@@ -34,7 +37,7 @@ class Checkpoint:
 			return self._value
 	@value.setter
 	def value(self, value):
-		"""Set the published value."""
+		"""Set the published value and, while active, the value returned when the checkpoint is released."""
 		with self._condition:
 			self._value = value
 	@property

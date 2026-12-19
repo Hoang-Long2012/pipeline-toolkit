@@ -57,7 +57,7 @@ pipeline.wait()
 print(pipeline.result)  # 21
 ```
 
-`Checkpoint.wait()` blocks until a checkpoint is active. `next()` releases the current pause; the checkpoint then returns the published value to the next pipeline step.
+`Checkpoint.wait()` blocks until a checkpoint is active. `next()` releases the current pause, and the checkpoint passes its published value to the next pipeline step. Assigning to `checkpoint.value` while it is paused changes the value that continues through the pipeline.
 
 ## Use a Context Manager
 

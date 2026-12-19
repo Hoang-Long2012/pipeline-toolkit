@@ -331,12 +331,13 @@ class TestCheckpointValue:
 		assert checkpoint.value == 100
 
 	def test_value_setter_overwrites_published_value(self):
-		"""Test setting value overwrites the published value while checkpoint is active."""
+		"""Test setting value changes the value returned after release."""
 		checkpoint = Checkpoint()
 		finished = threading.Event()
+		result = []
 
 		def run():
-			checkpoint(42)
+			result.append(checkpoint(42))
 			finished.set()
 
 		thread = threading.Thread(target=run)
@@ -353,6 +354,7 @@ class TestCheckpointValue:
 
 		assert finished.wait(timeout=1.0)
 		thread.join(timeout=1.0)
+		assert result == [99]
 
 	def test_value_setter_after_release(self):
 		"""Test setting value after checkpoint has been released."""
@@ -489,3 +491,24 @@ class TestCheckpointPipeline:
 		pipeline.wait()
 
 		assert pipeline.result == 42
+
+	def test_checkpoint_value_setter_changes_pipeline_value(self):
+		"""Test a value set while paused continues through the pipeline."""
+		from pipeline import Pipeline
+
+		checkpoint = Checkpoint()
+		pipeline = Pipeline([
+			(checkpoint,),
+			(lambda value: value + 1,),
+		])
+
+		pipeline.run(42)
+
+		while not checkpoint.is_active:
+			threading.Event().wait(0.001)
+
+		checkpoint.value = 99
+		checkpoint.next()
+		pipeline.wait()
+
+		assert pipeline.result == 100
