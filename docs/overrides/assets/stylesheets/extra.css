@@ -170,7 +170,6 @@
 	font-size: clamp(2.5rem, 5vw, 3rem);
 	font-weight: 800;
 	letter-spacing: -0.03em;
-	border-bottom: 3px solid var(--md-accent-fg-color);
 }
 
 body[data-md-color-scheme="default"] .md-content__inner > h1:first-child {
