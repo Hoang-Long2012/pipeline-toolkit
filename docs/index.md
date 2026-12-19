@@ -11,7 +11,7 @@ hide:
 pip install {{ config.extra.package_name }}=={{ config.extra.version }}
 ```
 
-![MIT License.](https://img.shields.io/github/license/Hoang-Long2012/pipeline-toolkit) ![Requires Python 3.8 or later.](https://img.shields.io/pypi/pyversions/pipeline-toolkit) ![No runtime dependencies.](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
+![MIT License.](https://img.shields.io/github/license/Hoang-Long2012/pipeline-toolkit) ![Requires Python 3.8 or later.](https://img.shields.io/badge/python-3.8%2B-blue) ![No runtime dependencies.](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
 
 ::: pipeline
     options:
