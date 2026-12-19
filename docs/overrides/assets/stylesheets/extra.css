@@ -166,11 +166,11 @@
 }
 
 .md-content__inner > h1:first-child {
-	padding-bottom: 0.5rem;
-	font-size: 2.25rem;
-	font-weight: 700;
+	padding-bottom: 0.65rem;
+	font-size: clamp(2.5rem, 5vw, 3rem);
+	font-weight: 800;
 	letter-spacing: -0.03em;
-	border-bottom: 2px solid var(--md-accent-fg-color);
+	border-bottom: 3px solid var(--md-accent-fg-color);
 }
 
 /* Homepage API reference card grids */
