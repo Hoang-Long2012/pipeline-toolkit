@@ -2893,7 +2893,7 @@ wheels = [
 
 [[package]]
 name = "pipeline-toolkit"
-version = "0.9.4"
+version = "0.9.5"
 source = { editable = "." }
 
 [package.dev-dependencies]
