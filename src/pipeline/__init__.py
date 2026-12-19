@@ -26,7 +26,7 @@ Build reusable, editable pipelines that execute ordinary Python callables asynch
 
 ## Functional utilities
 
-<div class="grid cards" markdown>
+<div class="grid cards functional-utilities" markdown>
 
 -   [`chain`](api/chain.md)
 

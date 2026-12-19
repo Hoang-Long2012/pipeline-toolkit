@@ -189,7 +189,8 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 	gap: 0.8rem;
 }
 
-.md-content__inner .doc-module .grid.cards.core-components {
+.md-content__inner .doc-module .grid.cards.core-components,
+.md-content__inner .doc-module .grid.cards.functional-utilities {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -220,7 +221,8 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 }
 
 @media screen and (max-width: 45em) {
-	.md-content__inner .doc-module .grid.cards.core-components {
+	.md-content__inner .doc-module .grid.cards.core-components,
+	.md-content__inner .doc-module .grid.cards.functional-utilities {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
