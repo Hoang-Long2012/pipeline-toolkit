@@ -68,6 +68,14 @@
 	width: 20rem;
 }
 
+/* Keep the site logo visible when the header navigation is constrained. */
+.md-header__button.md-logo {
+	display: flex;
+	flex: 0 0 auto;
+	visibility: visible;
+	opacity: 1;
+}
+
 .md-search__form {
 	position: relative;
 	display: flex;
