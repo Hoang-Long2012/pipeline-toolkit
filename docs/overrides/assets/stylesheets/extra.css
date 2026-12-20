@@ -197,9 +197,29 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 	gap: 0.8rem;
 }
 
-.md-content__inner .doc-module .grid.cards.core-components,
-.md-content__inner .doc-module .grid.cards.functional-utilities {
+.md-content__inner .doc-module .grid.cards.core-components {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.md-content__inner .doc-module .functional-utilities {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 1.5rem;
+}
+
+.md-content__inner .doc-module .functional-utilities > ul {
+	display: contents;
+}
+
+.md-content__inner .doc-module .functional-utilities > ul > li {
+	min-width: 0;
+	padding: 0.45rem 0;
+	border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-content__inner .doc-module .functional-utilities > ul > li > p {
+	display: inline;
+	margin: 0 0 0 0.3rem;
 }
 
 .md-content__inner .doc-module .grid.cards > ul {
@@ -229,8 +249,11 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 }
 
 @media screen and (max-width: 45em) {
-	.md-content__inner .doc-module .grid.cards.core-components,
-	.md-content__inner .doc-module .grid.cards.functional-utilities {
+	.md-content__inner .doc-module .grid.cards.core-components {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.md-content__inner .doc-module .functional-utilities {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }

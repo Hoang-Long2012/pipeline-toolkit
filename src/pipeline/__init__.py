@@ -26,47 +26,47 @@ Build reusable, editable pipelines that execute ordinary Python callables asynch
 
 ## Functional utilities
 
-<div class="grid cards functional-utilities" markdown>
+<div class="functional-utilities" markdown>
 
 -   [`chain`](api/chain.md)
 
-    Apply multiple callables or pipeline step tuples sequentially, passing each result to the next step and returning the final result.
+    Run callables or configured steps in sequence.
 
 -   [`compose`](api/compose.md)
 
-    Create a callable that applies multiple callables sequentially to a value.
+    Create a callable from functions applied in sequence.
 
 -   [`context_executor`](api/context_executor.md)
 
-    Execute a context manager with a value and return its result.
+    Run a function with a value inside a context manager.
 
 -   [`flow`](api/flow.md)
 
-    Execute callables sequentially, yielding each intermediate result.
+    Run functions in sequence and yield each result.
 
 -   [`forward`](api/forward.md)
 
-    Forward a value to a specific positional or keyword argument of a callable.
+    Pass a value to a selected function argument.
 
 -   [`mut`](api/mut.md)
 
-    Apply a function directly to an object for side effects and return the same object.
+    Apply a side effect to an object and return that object.
 
 -   [`tap`](api/tap.md)
 
-    Apply a side effect to a deep copy of a value while returning the original value unchanged.
+    Apply a side effect to a copy and return the original value.
 
 -   [`pipe`](api/pipe.md)
 
-    Wrap a callable as a factory for creating [`step`](api/step.md) objects with preconfigured arguments.
+    Create [`step`](api/step.md) objects with configured arguments.
 
 -   [`repeat`](api/repeat.md)
 
-    Yield a callable step repeated a specified number of times.
+    Repeat a callable step a set number of times.
 
 -   [`step`](api/step.md)
 
-    Represent a callable with preconfigured arguments and provide convenient execution and composition operations.
+    Store a callable with configured arguments for execution or composition.
 
 </div>
 
