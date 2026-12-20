@@ -5,7 +5,7 @@ const announce = document.querySelector(
 if (announce) {
 	const content = announce.querySelector(".md-typeset");
 	const button = announce.querySelector(".md-banner__button");
-	const key = __md_scope.pathname + ".__announce_dismissed";
+	const key = location.origin + ".__announce_dismissed";
 
 	const getContent = () => {
 		const clone = content.cloneNode(true);
