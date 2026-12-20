@@ -529,6 +529,31 @@ body[data-md-color-scheme="slate"] .md-typeset .highlight.ascii-diagram .ascii-d
 	color: #a5d6ff;
 }
 
+.md-typeset .pipeline-example-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+	align-items: center;
+	gap: 1rem;
+	margin: 0.75rem 0 1.5rem;
+}
+
+.md-typeset .pipeline-example-layout__code > .highlight,
+.md-typeset .pipeline-example-layout__diagram > .highlight {
+	margin: 0;
+}
+
+.md-typeset .pipeline-example-layout__diagram > p {
+	margin: 0 0 0.5rem;
+	font-size: 0.75rem;
+	text-align: center;
+}
+
+@media screen and (max-width: 56em) {
+	.md-typeset .pipeline-example-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
 /* Prevent code blocks from being clipped or hidden when scrolling */
 .md-typeset .highlight,
 .md-typeset pre,
