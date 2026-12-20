@@ -47,16 +47,16 @@ jobs:
       pull-requests: read
 
     outputs:
-      code: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && (contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests')) || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.code }}
-      config: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && (contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies')) || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.config }}
-      docs: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'documentation') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.docs }}
-      workflow: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'github_actions') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.workflow }}
-      codeql-actions: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'github_actions') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-actions }}
-      codeql-python: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && (contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests')) || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-python }}
-      codeql-common: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'github_actions') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-common }}
-      codeql-matrix: ${{ steps.matrix.outputs.include }}
-      has-codeql: ${{ steps.matrix.outputs.has-codeql }}
-      run-all: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled') && contains(github.event.pull_request.labels.*.name, 'run-all')) }}
+      code: ${{ steps.outputs.outputs.code }}
+      config: ${{ steps.outputs.outputs.config }}
+      docs: ${{ steps.outputs.outputs.docs }}
+      workflow: ${{ steps.outputs.outputs.workflow }}
+      codeql-actions: ${{ steps.outputs.outputs.codeql-actions }}
+      codeql-python: ${{ steps.outputs.outputs.codeql-python }}
+      codeql-common: ${{ steps.outputs.outputs.codeql-common }}
+      codeql-matrix: ${{ steps.outputs.outputs.codeql-matrix }}
+      has-codeql: ${{ steps.outputs.outputs.has-codeql }}
+      run-all: ${{ steps.outputs.outputs.run-all }}
 
     steps:
       - name: Check out source
@@ -102,6 +102,7 @@ jobs:
               - ".github/actions/**"
               - ".github/codeql/**"
               - ".github/scripts/coverage_summary.py"
+              - ".github/scripts/change_outputs.py"
 
             codeql-actions:
               - ".github/workflows/**"
@@ -116,31 +117,17 @@ jobs:
               - ".github/workflows/codeql.yml"
               - ".github/codeql/**"
 
-      - name: Generate CodeQL matrix
-        id: matrix
+      - name: Generate change outputs
+        id: outputs
         env:
-          ACTIONS: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'github_actions') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-actions }}
-          PYTHON: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && (contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests')) || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-python }}
-          COMMON: ${{ (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled')) && contains(github.event.pull_request.labels.*.name, 'github_actions') || (github.event_name != 'pull_request' || (github.event.action != 'labeled' && github.event.action != 'unlabeled') || !(contains(github.event.pull_request.labels.*.name, 'source') || contains(github.event.pull_request.labels.*.name, 'tests') || contains(github.event.pull_request.labels.*.name, 'configuration') || contains(github.event.pull_request.labels.*.name, 'dependencies') || contains(github.event.pull_request.labels.*.name, 'documentation') || contains(github.event.pull_request.labels.*.name, 'github_actions') || contains(github.event.pull_request.labels.*.name, 'run-all'))) && steps.filter.outputs.codeql-common }}
-          RUN_ALL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (github.event.action == 'labeled' || github.event.action == 'unlabeled') && contains(github.event.pull_request.labels.*.name, 'run-all')) }}
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          import os
-
-          env = os.environ
-
-          languages = []
-
-          if env["RUN_ALL"] == "true" or env["ACTIONS"] == "true" or env["COMMON"] == "true":
-              languages.append({"language": "actions"})
-
-          if env["RUN_ALL"] == "true" or env["PYTHON"] == "true" or env["COMMON"] == "true":
-              languages.append({"language": "python"})
-
-          print(f"include={json.dumps(languages)}")
-          print(f"has-codeql={str(bool(languages)).lower()}")
-          PY
+          FILTER_CODE: ${{ steps.filter.outputs.code }}
+          FILTER_CONFIG: ${{ steps.filter.outputs.config }}
+          FILTER_DOCS: ${{ steps.filter.outputs.docs }}
+          FILTER_WORKFLOW: ${{ steps.filter.outputs.workflow }}
+          FILTER_CODEQL_ACTIONS: ${{ steps.filter.outputs.codeql-actions }}
+          FILTER_CODEQL_PYTHON: ${{ steps.filter.outputs.codeql-python }}
+          FILTER_CODEQL_COMMON: ${{ steps.filter.outputs.codeql-common }}
+        run: python3 .github/scripts/change_outputs.py
 
   dependency-review:
     needs: changes
