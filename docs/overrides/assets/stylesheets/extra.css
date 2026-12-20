@@ -405,8 +405,8 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 	}
 }
 
-/* Hide duplicate primary sidebar navigation */
-.md-sidebar--primary {
+/* Hide duplicate primary sidebar navigation without affecting the header logo. */
+.md-sidebar--primary:not([hidden]) {
 	display: none !important;
 }
 
