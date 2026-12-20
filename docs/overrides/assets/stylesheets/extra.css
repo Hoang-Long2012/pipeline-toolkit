@@ -485,6 +485,50 @@ body[data-md-color-scheme="slate"] .md-content__inner > h1:first-child {
 	margin-top: 0.75rem;
 }
 
+/* Give ASCII pipeline diagrams the same visual weight as code examples. */
+.md-typeset .highlight.ascii-diagram {
+	margin: 1.25rem 0;
+	border: 1px solid var(--md-default-fg-color--lightest);
+	border-left: 0.25rem solid var(--md-accent-fg-color);
+	border-radius: 0.4rem;
+	background: var(--md-accent-fg-color--transparent);
+	box-shadow: var(--md-shadow-z1);
+}
+
+.md-typeset .highlight.ascii-diagram pre {
+	padding: 0.8rem 1rem;
+	text-align: center;
+}
+
+.md-typeset .highlight.ascii-diagram code {
+	background: transparent;
+	font-size: 0.9rem;
+	line-height: 1.8;
+}
+
+.md-typeset .highlight.ascii-diagram .ascii-diagram__arrow {
+	color: var(--md-accent-fg-color);
+	font-weight: 700;
+}
+
+body[data-md-color-scheme="default"] .md-typeset .highlight.ascii-diagram .ascii-diagram__function {
+	color: #0550ae;
+	font-weight: 600;
+}
+
+body[data-md-color-scheme="slate"] .md-typeset .highlight.ascii-diagram .ascii-diagram__function {
+	color: #79c0ff;
+	font-weight: 600;
+}
+
+body[data-md-color-scheme="default"] .md-typeset .highlight.ascii-diagram .ascii-diagram__number {
+	color: #953800;
+}
+
+body[data-md-color-scheme="slate"] .md-typeset .highlight.ascii-diagram .ascii-diagram__number {
+	color: #a5d6ff;
+}
+
 /* Prevent code blocks from being clipped or hidden when scrolling */
 .md-typeset .highlight,
 .md-typeset pre,

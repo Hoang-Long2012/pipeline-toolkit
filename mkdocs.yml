@@ -101,6 +101,7 @@ extra_javascript:
   - overrides/assets/javascripts/nav-subsection.js
   - overrides/assets/javascripts/palette.js
   - overrides/assets/javascripts/search-suggest.js
+  - overrides/assets/javascripts/diagram-highlight.js
 
 markdown_extensions:
   - attr_list
