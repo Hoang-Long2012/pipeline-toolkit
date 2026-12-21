@@ -78,7 +78,7 @@ def on_config(config):
 	if keywords:
 		config["site_keywords"] = keywords
 	config["extra"]["package_name"] = data["project"]["name"]
-	config["extra"]["version"] = version("pipeline-toolkit")
+	config["extra"]["version"] = data["project"]["version"]
 	config["extra"]["material_version"] = version("mkdocs-material")
 	config["extra"]["copyright_year"] = now.strftime("%Y")
 	config["extra"]["deployment_date"] = now.strftime("%Y-%m-%d")
