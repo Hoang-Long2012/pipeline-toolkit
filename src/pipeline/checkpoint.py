@@ -8,7 +8,7 @@ class Checkpoint:
 		self._condition = threading.Condition()
 		self._value = None
 		self._active = False
-	def __call__(self, value):
+	def __call__(self, value, *args, **kwargs):
 		"""Publish a value and pause until ``next()`` is called.
 
 		Returns the most recently published value after the checkpoint is released. Set ``value`` while paused to change the value returned to the pipeline.

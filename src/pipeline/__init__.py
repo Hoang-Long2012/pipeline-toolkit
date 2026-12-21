@@ -36,6 +36,10 @@ Build reusable, editable pipelines that execute ordinary Python callables asynch
 
     Create a callable from functions applied in sequence.
 
+-   [`condition`](api/condition.md)
+
+    Call a function when a predicate accepts the value and call details.
+
 -   [`context_executor`](api/context_executor.md)
 
     Run a function with a value inside a context manager.
@@ -116,6 +120,7 @@ from importlib.metadata import PackageNotFoundError, version
 from .chain import chain as chain
 from .checkpoint import Checkpoint as Checkpoint
 from .compose import compose as compose
+from .condition import condition as condition
 from .context_executor import context_executor as context_executor
 from .flow import flow as flow
 from .forward import forward as forward
@@ -133,4 +138,4 @@ except PackageNotFoundError:
 	__version__ = "0.0.0-dev0"
 
 __author__ = "Hoàng Long"
-__all__ = ["Checkpoint", "Group", "Pipeline", "__author__", "__version__", "chain", "compose", "context_executor", "flow", "forward", "mut", "pipe", "repeat", "step", "tap"]
+__all__ = ["Checkpoint", "Group", "Pipeline", "__author__", "__version__", "chain", "compose", "condition", "context_executor", "flow", "forward", "mut", "pipe", "repeat", "step", "tap"]
