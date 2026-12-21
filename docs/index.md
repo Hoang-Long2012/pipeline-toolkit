@@ -3,6 +3,7 @@ title: Home
 icon: material/home
 hide:
   - toc
+  - feedback
 ---
 
 # {{ config.site_name }} {{ config.extra.version }}
