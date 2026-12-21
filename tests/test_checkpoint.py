@@ -78,6 +78,30 @@ class TestCheckpointCall:
 
 		assert result[0] is value
 
+	def test_call_accepts_additional_arguments(self):
+		"""Accept configured arguments without changing the checkpoint value."""
+		checkpoint = Checkpoint()
+		finished = threading.Event()
+		result = []
+
+		def run():
+			result.append(checkpoint(42, "unused", option=True))
+			finished.set()
+
+		thread = threading.Thread(target=run)
+		thread.start()
+
+		while not checkpoint.is_active and not finished.is_set():
+			threading.Event().wait(0.001)
+
+		assert checkpoint.value == 42
+		assert not finished.is_set()
+		checkpoint.next()
+
+		assert finished.wait(timeout=1.0)
+		thread.join(timeout=1.0)
+		assert result == [42]
+
 	def test_call_blocks_until_next(self):
 		"""Test checkpoint blocks until next is called."""
 		checkpoint = Checkpoint()
@@ -424,7 +448,7 @@ class TestCheckpointPipeline:
 
 		checkpoint = Checkpoint()
 		pipeline = Pipeline([
-			(checkpoint,),
+			(checkpoint, ("unused",), {"option": True}),
 		])
 
 		pipeline.run(42)
