@@ -8,6 +8,10 @@ Changes are categorized using labels such as `Added`, `Changed`, `Improved`, `Fi
 
 Documentation-only and metadata-only releases are explicitly identified.
 
+## 0.9.6
+- Added `condition()` utility for conditionally calling a function based on a predicate.
+- Changed `Checkpoint` to accept additional positional and keyword arguments when used as a configured pipeline step.
+
 ## 0.9.5
 - Changed `Checkpoint.value` assignments made while paused to update the value passed to the next pipeline step when released.
 
