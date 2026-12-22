@@ -14,6 +14,7 @@ theme:
   favicon: overrides/assets/images/favicon.svg
 
   features:
+    - navigation.footer
     - navigation.instance
     - toc.follow
     - search.suggest

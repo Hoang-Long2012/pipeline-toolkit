@@ -4,6 +4,7 @@ icon: material/home
 hide:
   - toc
   - feedback
+  - footer
 ---
 
 # {{ config.site_name }} {{ config.extra.version }}

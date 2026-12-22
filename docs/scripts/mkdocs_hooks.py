@@ -123,6 +123,7 @@ def on_pre_build(config):
 			"hide:\n"
 			"  - toc\n"
 			"  - feedback\n"
+			"  - footer\n"
 			"---\n\n"
 			+ changelog_src.read_text(encoding="utf-8")
 		)
@@ -137,6 +138,7 @@ def on_pre_build(config):
 			"icon: material/source-pull\n"
 			"hide:\n"
 			"  - feedback\n"
+			"  - footer\n"
 			"---\n\n"
 			+ contributing_src.read_text(encoding="utf-8")
 		)
