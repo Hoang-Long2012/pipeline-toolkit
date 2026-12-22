@@ -15,7 +15,6 @@ theme:
 
   features:
     - navigation.footer
-    - navigation.instance
     - toc.follow
     - search.suggest
     - search.highlight
