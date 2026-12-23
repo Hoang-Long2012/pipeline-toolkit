@@ -178,13 +178,13 @@ help = "Ensure the Git working tree and index are clean."
 sequence = [
 	"release-check",
 	{ expr = "sys.exit(subprocess.run(['git', 'show-ref', '--verify', '--quiet', 'refs/tags/v${_version}']).returncode == 0)", imports = ["subprocess", "sys"] },
-	{ expr = "sys.exit('\\n\\n## Unreleased\\n\\n' not in pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8'))", imports = ["sys", "pathlib"] },
+	{ expr = "sys.exit('\\n\\n## Unreleased\\n' not in pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8'))", imports = ["sys", "pathlib"] },
 	{ cmd = "uv version ${_version}" },
 	{ cmd = "uv lock" },
-	{ expr = "pathlib.Path('CHANGELOG.md').write_text(pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8').replace('\\n\\n## Unreleased\\n\\n', '\\n\\n## ${_version}\\n\\n', 1), encoding='utf-8')", imports = ["pathlib"] },
+	{ expr = "pathlib.Path('CHANGELOG.md').write_text(pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8').replace('\\n\\n## Unreleased\\n', '\\n\\n## ${_version}\\n', 1), encoding='utf-8')", imports = ["pathlib"] },
 	"verify",
 	{ cmd = "git add CHANGELOG.md pyproject.toml uv.lock" },
-	{ cmd = 'git commit -m "Bump version to ${_version}."' },
+	{ cmd = 'git commit -m "Prepare release v${_version}."' },
 	{ cmd = "git tag v${_version}" },
 	{ cmd = "git push origin main v${_version}" },
 ]
