@@ -182,6 +182,11 @@
 	letter-spacing: -0.03em;
 }
 
+/* Bring the page title closer to the site header. */
+.md-content__inner {
+	padding-top: 0.5rem;
+}
+
 body[data-md-color-scheme="default"] .md-content__inner > h1:first-child {
 	color: #111827;
 }
