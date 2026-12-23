@@ -9,9 +9,9 @@
 {% endif %}
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <a href="{{ page.url | url }}" class="md-header__button md-logo" data-md-component="logo">
+    <div class="md-header__button md-logo">
       {% include "partials/logo.html" %}
-    </a>
+    </div>
     <div class="md-header__nav" data-md-component="header-nav">
       {% include "partials/nav.html" %}
     </div>
