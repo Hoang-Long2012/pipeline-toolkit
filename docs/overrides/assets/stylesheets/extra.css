@@ -76,6 +76,11 @@
 	opacity: 1;
 }
 
+.md-header__button.md-logo img {
+	width: 2rem;
+	height: 2rem;
+}
+
 .md-search__form {
 	position: relative;
 	display: flex;
