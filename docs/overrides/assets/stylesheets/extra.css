@@ -223,13 +223,31 @@
 }
 
 .md-search__output {
+	position: absolute;
+	top: calc(100% + 0.25rem);
 	right: 0;
 	left: auto;
 	width: min(32rem, calc(100vw - 2rem));
+	max-height: min(70vh, 32rem);
+	border: 1px solid var(--md-default-fg-color--lightest);
+	border-radius: 0.3rem;
+	background: var(--md-default-bg-color);
+	box-shadow: var(--md-shadow-z2);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 125ms, visibility 125ms;
+}
+
+.md-search__inner:focus-within .md-search__output,
+.md-search:has(.md-search-result__list > li) .md-search__output {
+	opacity: 1;
+	visibility: visible;
 }
 
 .md-search__scrollwrap {
+	max-height: min(70vh, 32rem);
 	width: 100%;
+	overflow-y: auto;
 }
 
 .md-search__input::-webkit-search-cancel-button {
