@@ -190,30 +190,6 @@
 	fill: currentColor;
 }
 
-.md-search__submit {
-	flex: 0 0 auto;
-	align-self: stretch;
-	padding: 0 0.75rem;
-	color: var(--md-accent-bg-color);
-	font: inherit;
-	font-size: 0.75rem;
-	font-weight: 700;
-	background: var(--md-accent-fg-color);
-	border: 0;
-	border-left: 1px solid var(--md-accent-fg-color);
-	border-radius: 0 0.2rem 0.2rem 0;
-	cursor: pointer;
-}
-
-.md-search__submit:hover {
-	filter: brightness(0.92);
-}
-
-.md-search__submit:focus-visible {
-	outline: 2px solid var(--md-default-fg-color);
-	outline-offset: -3px;
-}
-
 .md-search__suggest {
 	padding-left: 2rem !important;
 	font-size: 0.75rem;
