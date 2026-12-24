@@ -109,14 +109,13 @@
     {% endif %}
     <li class="{{ class }} md-nav__item--nested">
       {% if not is_pruned %}
-        {% set checked = "checked" if nav_item.active %}
-        {% if "navigation.expand" in features and not checked %}
+        {% if "navigation.expand" in features %}
           {% set indeterminate = "md-toggle--indeterminate" %}
         {% endif %}
-        <input class="md-nav__toggle md-toggle {{ indeterminate }}" type="checkbox" id="{{ path }}" {{ checked }}>
+        <input class="md-nav__toggle md-toggle {{ indeterminate }}" type="checkbox" id="{{ path }}">
         {% if not index %}
           {% set tabindex = "0" if not is_section %}
-          <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}" role="button" aria-haspopup="menu" aria-controls="{{ path }}_subsection" aria-expanded="{{ nav_item.active | tojson }}">
+          <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}" role="button" aria-haspopup="menu" aria-controls="{{ path }}_subsection" aria-expanded="false">
             {{ render_content(nav_item) }}
             <span class="md-nav__icon md-icon"></span>
           </label>

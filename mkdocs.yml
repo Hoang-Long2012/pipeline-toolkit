@@ -32,13 +32,13 @@ theme:
       scheme: slate
       toggle:
         icon: material/brightness-4
-        name: Light mode
+        name: Dark mode
 
     - media: "(prefers-color-scheme: light)"
       scheme: default
       toggle:
         icon: material/brightness-7
-        name: Dark mode
+        name: Light mode
 
   font:
     text: Roboto
