@@ -43,6 +43,8 @@ This runs the project's configured quality checks and test suite.
 
 If your changes involve the documentation, run `uv run poe docs`. You can also preview documentation locally with `uv run poe preview`.
 
+When writing example code in a docstring, remember to indent using spaces instead of tabs so that it can be displayed correctly on the website.
+
 If you change dependencies, regenerate `uv.lock` with `uv lock` and include the updated lockfile.
 
 Do not edit the lockfile by hand.
