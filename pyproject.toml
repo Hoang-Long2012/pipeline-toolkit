@@ -144,7 +144,7 @@ env = { NO_MKDOCS_2_WARNING = "1" }
 help = "Build documentation."
 
 [tool.poe.tasks.preview]
-cmd = "mkdocs serve"
+cmd = "mkdocs serve --open"
 env = { NO_MKDOCS_2_WARNING = "1" }
 help = "Start the documentation development server."
 
