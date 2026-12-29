@@ -118,6 +118,8 @@ markdown_extensions:
 
 watch:
   - docs
+  - CHANGELOG.md
+  - CONTRIBUTING.md
   - mkdocs.yml
   - src/pipeline
 
