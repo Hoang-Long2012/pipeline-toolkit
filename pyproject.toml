@@ -171,13 +171,16 @@ help = "Run all quality checks and build artifacts."
 sequence = [
 	{ cmd = "git diff --quiet" },
 	{ cmd = "git diff --cached --quiet" },
+	{ expr = "sys.exit(subprocess.run(['git', 'branch', '--show-current'], capture_output=True, text=True).stdout.strip() != 'main')", imports = ["subprocess", "sys"] },
+	{ expr = "sys.exit(subprocess.run(['git', 'ls-remote', 'origin'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0)", imports = ["subprocess", "sys"] },
+	{ expr = "sys.exit(subprocess.run(['git', 'ls-remote', '--exit-code', '--tags', 'origin', 'refs/tags/v${_version}'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 2)", imports = ["subprocess", "sys"] },
+	{ expr = "sys.exit(subprocess.run(['git', 'show-ref', '--verify', '--quiet', 'refs/tags/v${_version}']).returncode == 0)", imports = ["subprocess", "sys"] },
 ]
-help = "Ensure the Git working tree and index are clean."
+help = "Ensure tracked changes are committed and release prerequisites are met."
 
 [tool.poe.tasks.release]
 sequence = [
 	"release-check",
-	{ expr = "sys.exit(subprocess.run(['git', 'show-ref', '--verify', '--quiet', 'refs/tags/v${_version}']).returncode == 0)", imports = ["subprocess", "sys"] },
 	{ expr = "sys.exit('\\n\\n## Unreleased\\n' not in pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8'))", imports = ["sys", "pathlib"] },
 	{ cmd = "uv version ${_version}" },
 	{ cmd = "uv lock" },
