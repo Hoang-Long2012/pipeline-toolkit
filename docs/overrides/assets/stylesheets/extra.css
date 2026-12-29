@@ -285,6 +285,15 @@
 	letter-spacing: -0.03em;
 }
 
+.md-typeset h1.doc-heading {
+	line-height: 1.35;
+}
+
+body[data-md-color-scheme] .md-typeset h1.doc-heading > code {
+	padding: 0;
+	background-color: transparent;
+}
+
 /* Bring the page title closer to the site header. */
 .md-content__inner {
 	padding-top: 0.5rem;
@@ -708,7 +717,16 @@ body[data-md-color-scheme="slate"] .md-typeset .highlight.ascii-diagram .ascii-d
 }
 
 /* Make the code block copy button easier to spot and use. */
-.md-typeset .md-clipboard {
+.md-typeset .md-code__nav {
+	padding: 0;
+	background: transparent;
+}
+
+.md-typeset .md-clipboard,
+.md-typeset .md-code__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	color: var(--md-accent-fg-color);
 	background: var(--md-default-bg-color);
 	border: 1px solid var(--md-default-fg-color--lightest);
@@ -718,13 +736,15 @@ body[data-md-color-scheme="slate"] .md-typeset .highlight.ascii-diagram .ascii-d
 	transition: color 125ms, background-color 125ms, border-color 125ms;
 }
 
-.md-typeset .md-clipboard:hover {
+.md-typeset .md-clipboard:hover,
+.md-typeset .md-code__button:hover {
 	color: var(--md-accent-bg-color);
 	background: var(--md-accent-fg-color);
 	border-color: var(--md-accent-fg-color);
 }
 
-.md-typeset .md-clipboard:focus-visible {
+.md-typeset .md-clipboard:focus-visible,
+.md-typeset .md-code__button:focus-visible {
 	outline: 2px solid var(--md-accent-fg-color);
 	outline-offset: 2px;
 }

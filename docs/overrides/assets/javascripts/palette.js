@@ -64,6 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
 		for (const item of options)
 			item.checked = item === option;
 
+		const icon = option.closest("label")?.querySelector("svg");
+
+		if (icon)
+			button.replaceChildren(icon.cloneNode(true));
+
 		if (save)
 			__md_set("__palette", selected);
 	}
